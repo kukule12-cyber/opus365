@@ -1,7 +1,7 @@
 /* opus365 — 홈 화면 앱 서비스 워커
-   버전: 2.15.2 · 제작자: 김동규 (kukule12@gmail.com) · © 2026 김동규. All rights reserved.
+   버전: 2.15.3 · 제작자: 김동규 (kukule12@gmail.com) · © 2026 김동규. All rights reserved.
    이 앱 껍데기(아이콘·첫 화면)만 저장해 두고, 업무 허브 내용은 늘 인터넷에서 새로 불러옵니다. */
-const CACHE = 'opus365-shell-2.15.2';
+const CACHE = 'opus365-shell-2.15.3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
   './icon-maskable.png', './apple-touch-icon.png', './favicon-32.png', './favicon-48.png', './opening-font.woff2', './wordmark.woff2'];
 
@@ -18,7 +18,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
     // 첫 화면: 인터넷 먼저, 안 되면 저장해 둔 것
-    e.respondWith(fetch(req).then(res => {
+    // 브라우저가 잠깐 기억해 둔(최대 10분) 옛 첫 화면 말고, 늘 서버에 새로 물어봄
+    e.respondWith(fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put('./index.html', copy));
       return res;

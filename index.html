@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!--
   opus365 — 홈 화면 앱 (PWA 껍데기)
-  버전: 2.15.2
+  버전: 2.15.3
   제작자: 김동규 (kukule12@gmail.com) · © 2026 김동규. All rights reserved.
 
   업무 허브 본체는 Apps Script(apps/grade-work-hub)에 있고, 이 페이지는 그걸 앱처럼 꽉 찬 화면으로 띄워요.
@@ -90,7 +90,7 @@ code{font-size:.85em;background:var(--track);padding:.1em .4em;border-radius:6px
     <span>제작자: 김동규</span>
     <span><a href="mailto:kukule12@gmail.com">kukule12@gmail.com</a></span>
     <span>© 2026 김동규. All rights reserved.</span>
-    <span>v2.15.2</span>
+    <span>v2.15.3</span>
   </div>
 </div>
 
@@ -103,7 +103,7 @@ code{font-size:.85em;background:var(--track);padding:.1em .4em;border-radius:6px
 
   // 0. 오프라인에서도 이 화면은 뜨도록 (설치 조건)
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); });
   }
 
   /* ── 오프닝 모션: 시안(5초)의 시간표(%)를 매 프레임 그대로 그림 ── */
