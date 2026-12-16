@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!--
   opus365 — 홈 화면 앱 (PWA 껍데기)
-  버전: 2.15.3
+  버전: 2.15.4
   제작자: 김동규 (kukule12@gmail.com) · © 2026 김동규. All rights reserved.
 
   업무 허브 본체는 Apps Script(apps/grade-work-hub)에 있고, 이 페이지는 그걸 앱처럼 꽉 찬 화면으로 띄워요.
@@ -38,9 +38,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hid
 /* 업무 허브를 상태 표시줄 밑까지 화면 전체에 깐다 (상태 표시줄 높이는 업무 허브에 알려 줘서 그만큼 내용을 내림) */
 #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
 #probe{position:fixed;left:0;top:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none}
-/* 오프닝·로딩 화면(흰 바탕) */
+/* 오프닝·로딩 화면: 바탕을 상태 표시줄과 같은 연회색으로 (아이폰은 앱을 열 때 맨 위 색으로 상태 표시줄을 칠하고, 이 틀은 스크롤이 없어 다시 칠하지 않음) */
 @font-face{font-family:"opus365 Mark";src:url("opening-font.woff2") format("woff2");font-weight:100 900;font-display:swap}
-.cover{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:1.6rem;padding:24px;background:#fff;color:var(--fg);text-align:center;z-index:2;transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);will-change:opacity,transform}
+.cover{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:1.6rem;padding:24px;background:var(--bg);color:var(--fg);text-align:center;z-index:2;transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);will-change:opacity,transform}
 .cover.hide{opacity:0;transform:scale(1.04);pointer-events:none}
 .err{display:grid;gap:1rem;justify-items:center}
 .msg{color:var(--muted);margin:0;max-width:22rem;line-height:1.6}
@@ -90,7 +90,7 @@ code{font-size:.85em;background:var(--track);padding:.1em .4em;border-radius:6px
     <span>제작자: 김동규</span>
     <span><a href="mailto:kukule12@gmail.com">kukule12@gmail.com</a></span>
     <span>© 2026 김동규. All rights reserved.</span>
-    <span>v2.15.3</span>
+    <span>v2.15.4</span>
   </div>
 </div>
 
