@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!--
   opus365 — 홈 화면 앱 (PWA 껍데기)
-  버전: 2.15.1
+  버전: 2.15.2
   제작자: 김동규 (kukule12@gmail.com) · © 2026 김동규. All rights reserved.
 
   업무 허브 본체는 Apps Script(apps/grade-work-hub)에 있고, 이 페이지는 그걸 앱처럼 꽉 찬 화면으로 띄워요.
@@ -21,7 +21,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="opus365">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" id="tc" content="#ffffff">
+<meta name="theme-color" id="tc" content="#f5f5f7">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=2151">
@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2151">
 <link rel="preload" href="wordmark.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#ffffff;--fg:#111113;--muted:#6e6e73;--track:rgba(17,17,19,.1);--accent:#3478F6;--on-accent:#ffffff;color-scheme:light}
+:root{--bg:#f5f5f7;--fg:#111113;--muted:#6e6e73;--track:rgba(17,17,19,.1);--accent:#3478F6;--on-accent:#ffffff;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden;
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -90,7 +90,7 @@ code{font-size:.85em;background:var(--track);padding:.1em .4em;border-radius:6px
     <span>제작자: 김동규</span>
     <span><a href="mailto:kukule12@gmail.com">kukule12@gmail.com</a></span>
     <span>© 2026 김동규. All rights reserved.</span>
-    <span>v2.15.1</span>
+    <span>v2.15.2</span>
   </div>
 </div>
 
@@ -174,7 +174,7 @@ code{font-size:.85em;background:var(--track);padding:.1em .4em;border-radius:6px
   /* 아이폰은 상태 표시줄 색을 앱을 열 때의 배경색으로 정하고, 중간에 바꿔도 제때 따라오지 않음
      → 이번 실행 동안은 시작할 때의 색(BAR) 하나로 고정하고, 업무 허브가 배경 맨 위를 이 색에서 시작하게 알려 줌.
        배경을 바꾸면 그 색을 저장해 두었다가 다음에 열 때 상태 표시줄 색으로 씀 */
-  const BAR = '#ffffff';   // 상태 표시줄·로딩·오프닝은 늘 흰색 (업무 허브 배경 맨 위가 흰색에서 시작해 이어짐)
+  const BAR = '#f5f5f7';   // 상태 표시줄은 스콜라·렉시오·피낙스와 같은 연회색 (업무 허브 배경·머리말과 같은 색)
   function paintTop(c) {
     if (!/^#[0-9a-f]{6}$/i.test(c || '')) return;
     try { localStorage.setItem('opus365_top', c); } catch (e) {}

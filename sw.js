@@ -1,7 +1,7 @@
 /* opus365 — 홈 화면 앱 서비스 워커
-   버전: 2.15.1 · 제작자: 김동규 (kukule12@gmail.com) · © 2026 김동규. All rights reserved.
+   버전: 2.15.2 · 제작자: 김동규 (kukule12@gmail.com) · © 2026 김동규. All rights reserved.
    이 앱 껍데기(아이콘·첫 화면)만 저장해 두고, 업무 허브 내용은 늘 인터넷에서 새로 불러옵니다. */
-const CACHE = 'opus365-shell-2.15.1';
+const CACHE = 'opus365-shell-2.15.2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
   './icon-maskable.png', './apple-touch-icon.png', './favicon-32.png', './favicon-48.png', './opening-font.woff2', './wordmark.woff2'];
 
